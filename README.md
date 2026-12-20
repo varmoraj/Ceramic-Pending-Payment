@@ -1,53 +1,38 @@
-# Morbi Ceramic Trade Watch
+# Ceramic Trade Watch (CTW) — Private Beta
 
-Private exporter buyer-risk and payment-default reporting prototype for the Morbi ceramic export community.
+Private exporter reporting and reviewed international buyer payment-risk information for Morbi's ceramic export community.
 
-## Current prototype
-- Responsive dashboard and buyer watchlist
-- Buyer master profile with multiple exporter-linked payment cases
-- Search/filter buyer records and payment cases
-- Demo report form (buyer business profile + payment case; intentionally no invoice number/date fields)
-- Exporter registration UI and pending-verification concept
-- Admin review centre concept
-- Fictional sample data only
-- New demo records are stored in browser localStorage only
+## Beta URLs
+- Public homepage: https://varmoraj.github.io/Ceramic-Pending-Payment/
+- Exporter portal (real Supabase Auth + database): https://varmoraj.github.io/Ceramic-Pending-Payment/live.html
+- Admin login and review: https://varmoraj.github.io/Ceramic-Pending-Payment/admin/
 
-## Important
-This is a **front-end prototype**, not a secure production website. GitHub Pages serves static files only. Registration, passwords, member access, admin approval, shared database, private documents, audit logs and complaint/dispute workflows are not connected. Do not submit real GST/IEC information, passwords, or confidential evidence. Do not publish real allegations or buyer data in this public repository.
+## Beta workflow
+1. Exporter signs up at `live.html` with business email, password, company, GST, IEC, contact, mobile and username.
+2. If Supabase email confirmation is enabled, exporter confirms the email and signs in again.
+3. Profile is created as `pending`; user can update profile but cannot enter the approved workspace until admin approves.
+4. Admin signs in, reviews company identity and GST/IEC, then Approve / Reject / Suspend.
+5. Approved exporter creates buyer profiles and submits payment cases. Reports start as `pending_review`.
+6. Admin reviews case facts and updates status to Verified / Disputed / Resolved / Rejected. Only appropriately reviewed cases feed buyer directory visibility.
+7. Exporter sees their own case history; Admin can review all exporter registrations and submitted cases.
+
+## Important beta safeguards
+- Passwords are managed by Supabase Auth; never store passwords in app tables or GitHub.
+- Database Row Level Security (RLS) restricts exporter data access; approval status cannot be changed by an exporter account itself.
+- Admin role is database-backed and checked during Admin sign-in.
+- Admin case status changes are recorded in case status history.
+- Do not upload invoices, personal data, or confidential evidence in this beta; evidence upload is not yet implemented.
+- Use factual, documented payment reports only. A pending/unverified case is not a public fraud finding. Buyers must have a correction/dispute path before broad public reliance.
+- This is a small private beta, not yet a fully audited production credit bureau. Test permissions, email confirmation, password recovery, mobile layouts and each workflow with 1–2 trusted users before inviting all 10–12.
 
 ## GitHub Pages
-Repository Settings → Pages → Build and deployment → Deploy from a branch → `main` → `/ (root)` → Save.
-Then open the Pages URL shown in Settings → Pages.
+Pages serves static HTML/JS. Shared records and authentication are handled by Supabase. Use Settings → Pages → Deploy from branch → `main` → `/(root)`.
 
-## Production architecture (next phase)
-- Frontend: GitHub Pages or another static host
-- Authentication: Supabase Auth (passwords managed by Auth; never stored in app tables)
-- Database: Supabase Postgres
-- File evidence: private storage bucket with signed access
-- Roles: exporter member / admin, enforced by database Row Level Security and server-side checks
-- Admin review, buyer response/dispute, status history, corrections and audit trail
-- Verify GST/IEC and company details securely; collect only necessary business data
-- Publish only properly reviewed records with clear status and dispute/appeal process
-
-See `schema.sql` for a starting relational model. It is not production-ready until RLS policies, security review, validation, access tests and legal/privacy review are completed.
-
-
-## Supabase-connected MVP (live.html)
-A first connected exporter portal is available at `live.html`:
-- Supabase email/password sign-up and sign-in
-- Exporter profile registration (default status pending)
-- Approved exporters can submit a buyer profile + payment case
-- Exporter can see their own cases; reviewed buyer directory access is policy-controlled
-- No invoice number/date fields
-- Database schema and baseline RLS were applied to the test Supabase project
-
-**Open:** GitHub Pages URL + `/live.html` after Pages deployment.
-
-### First admin setup
-After creating your own account and confirming email, use Supabase SQL Editor to grant that exact account admin access (replace the email):
-```sql
-insert into public.admin_users(user_id)
-select id from auth.users where email = 'YOUR-ADMIN-EMAIL'
-on conflict (user_id) do nothing;
-```
-Then admin approval of an exporter is currently done in the Supabase dashboard/SQL by setting `member_status = 'approved'` for the verified profile. A proper admin UI, secure private evidence uploads, email workflows, review audit trail, duplicate buyer matching and production security/legal review are still required before public launch.
+## Production readiness still needed
+- Private evidence storage with uploader/admin-only access and retention policy
+- Email notifications and formal buyer dispute/correction interface
+- GST/IEC verification procedure and evidence handling
+- Legal/privacy review and user terms/consent
+- Enable leaked-password protection in Supabase Auth
+- Thorough role-based security and data integrity tests
+- Decide if signups should be invite-only / manually admitted during beta
