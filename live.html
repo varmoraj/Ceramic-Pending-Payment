@@ -8,6 +8,25 @@
 /* CTW typography refresh: crisp, modern and consistent */
 body,button,input,select,textarea,label,.navbtn,.muted,.small{font-family:Inter,'Aptos','Segoe UI',system-ui,-apple-system,sans-serif!important}
 h1,h2,h3,h4,.paneltitle,.sidebrand,.authbrand h2,.dashstat strong{font-family:Inter,'Aptos','Segoe UI',system-ui,-apple-system,sans-serif!important;letter-spacing:-.035em;font-weight:700}
+
+/* Admin Control Center mobile readability */
+#adminView{font-family:Inter,'Segoe UI',system-ui,sans-serif!important;color:#54252c}
+#adminView>.card{padding:clamp(18px,3vw,30px);border-radius:18px;margin-bottom:22px}
+#adminView h1{font-size:clamp(27px,4vw,36px);line-height:1.15;margin:8px 0 12px}
+#adminView h2{font-size:clamp(21px,3vw,27px);line-height:1.25;margin:0 0 10px}
+#adminView h3{font-size:18px;margin:20px 0 12px}
+#adminView p{font-size:14px;line-height:1.6}
+#adminView .dashstats{gap:12px}
+#adminView .dashstat{padding:18px;border-radius:14px;min-width:0}
+#adminView .dashstat small{font-size:12px;line-height:1.5}
+#adminView .dashstat strong{font-size:clamp(24px,4vw,32px);margin:10px 0}
+#adminView .actions{gap:9px}
+#adminView .actions button{font-size:13px;padding:11px 15px;min-height:42px}
+#adminView table{min-width:700px}
+#adminView th{font-size:11px;padding:13px}
+#adminView td{font-size:13px;padding:14px}
+#adminView .pill{font-size:12px;font-weight:700}
+@media(max-width:700px){#adminView>.card{padding:18px;margin-bottom:16px}#adminView .dashstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#adminView .dashstat{padding:15px 13px}#adminView .dashstat small{font-size:11px}#adminView .actions button{font-size:12px;padding:10px 12px}#adminView .tablebox,#adminView div[style*='overflow:auto']{overflow-x:auto!important}#adminView p{font-size:13px}}
 </style></head><body>
 <header><div><strong>CTW · Ceramic Trade Watch</strong><div class="muted" style="color:#aebbd0">Morbi Ceramic Exporter Portal</div></div><div id="userbar" class="hidden"><span id="who"></span> <button class="secondary" id="logout">Sign out</button></div></header>
 <main>
