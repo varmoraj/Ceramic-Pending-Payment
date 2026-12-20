@@ -36,3 +36,13 @@ Pages serves static HTML/JS. Shared records and authentication are handled by Su
 - Enable leaked-password protection in Supabase Auth
 - Thorough role-based security and data integrity tests
 - Decide if signups should be invite-only / manually admitted during beta
+
+
+## CTW Live Portal rollout (Dec 2026)
+- Run `live-portal-migration.sql` in the linked Supabase project's SQL Editor after taking a database backup.
+- Create and Admin-approve one exporter account, then run `live-demo-seed.sql` to add 15 clearly fictional buyer names ending in `Test` and sample payment cases.
+- Authenticated exporters, including pending registrations, can view the shared buyer/payment dataset. Only Admin-approved exporters can submit reports.
+- A new payment report requires accepting the reporting terms, is timestamped by the database, and is visible to signed-in exporters immediately as UNVERIFIED. Admin case verification is optional; an unverified submission must never be presented as a confirmed fraud finding.
+- Do not expose reporter email/contact data in the shared report list. Add buyer correction/dispute handling, moderation/takedown, privacy and legal review before broad public launch.
+- Terms acceptance does not guarantee immunity from liability. Get Indian legal counsel to review CTW's public reporting model and consent/terms before inviting the wider exporter community.
+- Demo records are clearly tagged TEST and removable using the cleanup SQL comments in `live-demo-seed.sql`.
