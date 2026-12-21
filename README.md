@@ -3,9 +3,9 @@
 Private exporter reporting and reviewed international buyer payment-risk information for Morbi's ceramic export community.
 
 ## Beta URLs
-- Public homepage: https://varmoraj.github.io/Ceramic-Pending-Payment/
-- Exporter portal (real Supabase Auth + database): https://varmoraj.github.io/Ceramic-Pending-Payment/live.html
-- Admin login and review: https://varmoraj.github.io/Ceramic-Pending-Payment/admin/
+- Public homepage: https://varmoraj.github.io/Ceramic-Trade-Watch/
+- Exporter portal (real Supabase Auth + database): https://varmoraj.github.io/Ceramic-Trade-Watch/live.html
+- Admin login and review: https://varmoraj.github.io/Ceramic-Trade-Watch/admin/
 
 ## Beta workflow
 1. Exporter signs up at `live.html` with business email, password, company, GST, IEC, contact, mobile and username.
