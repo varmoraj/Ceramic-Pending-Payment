@@ -28,7 +28,55 @@ h1,h2,h3,h4,.paneltitle,.sidebrand,.authbrand h2,.dashstat strong{font-family:In
 #adminView .pill{font-size:12px;font-weight:700}
 @media(max-width:700px){#adminView>.card{padding:18px;margin-bottom:16px}#adminView .dashstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#adminView .dashstat{padding:15px 13px}#adminView .dashstat small{font-size:11px}#adminView .actions button{font-size:12px;padding:10px 12px}#adminView .tablebox,#adminView div[style*='overflow:auto']{overflow-x:auto!important}#adminView p{font-size:13px}}
  .status-approved{color:#187a3d!important;background:#e2f5e8;border:1px solid #a8dfb8;border-radius:9px;padding:8px 12px;display:block;width:100%;box-sizing:border-box;margin:10px 0 8px;font-size:25px!important;line-height:1.2}.status-pending{color:#946200!important;background:#fff3cd;border:1px solid #f0d98a;border-radius:9px;padding:8px 12px;display:block;width:100%;box-sizing:border-box;margin:10px 0 8px;font-size:25px!important;line-height:1.2}
-.profile-logo-preview{display:block;width:120px;height:120px;max-width:120px;max-height:120px;object-fit:contain;box-sizing:border-box;overflow:hidden;background:#fffaf2;border:1px solid #dfd0c0;border-radius:12px;padding:8px;margin:8px 0}.case-exporter-logo{width:34px;height:34px;max-width:34px;max-height:34px;object-fit:contain;box-sizing:border-box;vertical-align:middle;margin-right:8px;border:1px solid #dfd0c0;border-radius:6px;padding:3px;background:#fffaf2}.logo-crop-modal{position:fixed;inset:0;background:#241318b8;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}.logo-crop-modal:not(.hidden){display:flex}.logo-crop-box{width:min(460px,100%);background:#fffaf2;color:#54252c;border:1px solid #dfd0c0;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0005}.logo-crop-box h3{margin:0 0 8px}.logo-crop-canvas{display:block;width:min(300px,100%);aspect-ratio:1/1;height:auto;object-fit:contain;background:#f2e7d9;border:2px solid #8b4c52;border-radius:12px;margin:14px auto}.logo-crop-controls{display:grid;grid-template-columns:1fr;gap:9px}.logo-crop-controls label{margin:0}.logo-crop-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.logo-crop-actions button{padding:10px 14px}</style></head><body><div id="logoCropModal" class="logo-crop-modal hidden"><div class="logo-crop-box"><h3>Crop your company logo</h3><p class="muted">Preview exactly how it will appear in your profile. Use zoom and position controls to fit it inside the square.</p><canvas id="logoCropCanvas" class="logo-crop-canvas" width="300" height="300"></canvas><div class="logo-crop-controls"><label>Zoom <input id="logoCropZoom" type="range" min="1" max="3" step=".01" value="1"></label><label>Horizontal position <input id="logoCropX" type="range" min="-1" max="1" step=".01" value="0"></label><label>Vertical position <input id="logoCropY" type="range" min="-1" max="1" step=".01" value="0"></label></div><div class="logo-crop-actions"><button id="logoCropCancel" class="secondary" type="button">Cancel</button><button id="logoCropApply" type="button">Use This Crop</button></div></div></div>
+.profile-logo-preview{display:block;width:120px;height:120px;max-width:120px;max-height:120px;object-fit:contain;box-sizing:border-box;overflow:hidden;background:#fffaf2;border:1px solid #dfd0c0;border-radius:12px;padding:8px;margin:8px 0}.case-exporter-logo{width:34px;height:34px;max-width:34px;max-height:34px;object-fit:contain;box-sizing:border-box;vertical-align:middle;margin-right:8px;border:1px solid #dfd0c0;border-radius:6px;padding:3px;background:#fffaf2}.logo-crop-modal{position:fixed;inset:0;background:#241318b8;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}.logo-crop-modal:not(.hidden){display:flex}.logo-crop-box{width:min(460px,100%);background:#fffaf2;color:#54252c;border:1px solid #dfd0c0;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0005}.logo-crop-box h3{margin:0 0 8px}.logo-crop-canvas{display:block;width:min(300px,100%);aspect-ratio:1/1;height:auto;object-fit:contain;background:#f2e7d9;border:2px solid #8b4c52;border-radius:12px;margin:14px auto}.logo-crop-controls{display:grid;grid-template-columns:1fr;gap:9px}.logo-crop-controls label{margin:0}.logo-crop-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.logo-crop-actions button{padding:10px 14px}/* Premium exporter dashboard redesign — visual-only, existing IDs and workflows preserved */
+:root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#54252c;background:#fbf5eb}
+body,.workspace{background:#fbf5eb;color:#54252c}
+header{background:#fffaf2;color:#54252c;border-color:#e5d5c3;box-shadow:0 3px 18px #54252c0a}
+header strong{color:#54252c}header #who{color:#8a716c}
+.app{min-height:calc(100vh - 72px);gap:0}
+.sidebar{width:250px;background:linear-gradient(180deg,#641e2c 0%,#4b1521 100%);color:#f8e9dc;padding:25px 16px;box-shadow:5px 0 24px #54252c10}
+.sidebrand{color:#fff8ed;font-size:15px;padding:6px 12px 28px;letter-spacing:.2px}
+.sidebrand:before{background:linear-gradient(145deg,#f2d7a0,#dfb96e);color:#5b1c2a;border-radius:13px;box-shadow:0 5px 15px #19081130}
+.sidebrand:after{color:#d8b8ac;letter-spacing:1.1px}
+.navbtn{color:#e7cfd0;border-radius:11px;padding:13px 14px;margin:5px 0;font-weight:650;transition:background .18s ease}
+.navbtn.active,.navbtn:hover{background:#873747;color:#fffaf2;box-shadow:inset 3px 0 #e7c58a}
+.sidehint{color:#d0a9a8;border-color:#7c3542}
+.workspace{flex:1;min-width:0}
+.workspace main{max-width:1600px;padding:30px 34px}
+.dashintro{margin:4px 0 24px;align-items:center}
+.dashintro h1{font-family:Inter,system-ui,sans-serif;font-size:30px;font-weight:800;letter-spacing:-1px;color:#54252c}
+.dashintro p{color:#8a716c;font-size:14px}
+.dashstats{gap:18px;margin-bottom:25px}
+.dashstat{position:relative;overflow:hidden;background:linear-gradient(145deg,#fffdf8,#fff7ec);border:1px solid #ead9c7;border-radius:17px;padding:23px 22px;box-shadow:0 7px 22px #54252c0b;transition:transform .18s,box-shadow .18s}
+.dashstat:hover{transform:translateY(-2px);box-shadow:0 12px 28px #54252c13}
+.dashstat:after{content:"";position:absolute;width:82px;height:82px;border-radius:50%;right:-28px;bottom:-34px;background:#f3e4cf80}
+.dashstat small{color:#8a716c;font-size:12px}
+.dashstat strong{color:#5a202c;font-size:30px;margin:13px 0 4px;font-weight:800}
+.dashcols{grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px}
+.card{background:#fffdf8;border:1px solid #ead9c7;border-radius:17px;padding:23px;margin-bottom:20px;box-shadow:0 8px 26px #54252c0a}
+.paneltitle{margin-bottom:18px}
+.paneltitle h2,.card h2{font-family:Inter,system-ui,sans-serif;font-size:17px;font-weight:800;color:#5a202c}
+.tablebox{background:#fffaf2;border:1px solid #ead9c7;border-radius:13px;overflow:auto}
+th{background:#f4e9da;color:#8a716c;font-size:10px;letter-spacing:.8px;padding:14px 16px;border-color:#ead9c7}
+td{padding:14px 16px;border-color:#eee1d2;font-size:12px;color:#5b3438}
+tr:hover td{background:#fff7eb}
+.riskbox{background:#f8efe3;border:1px solid #ead9c7;border-radius:12px;padding:16px;margin-bottom:12px}
+.riskbox h3{font-size:13px;color:#5a202c;font-weight:800}
+.riskbox p{font-size:12px;line-height:1.5;color:#8a716c}
+.activity{padding:12px 0;align-items:center}
+.acticon{width:36px;height:36px;background:#f3e4d2;color:#793541;font-weight:800}
+button{background:linear-gradient(135deg,#793846,#541b29);border-radius:10px;box-shadow:0 3px 9px #54252c12}
+button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+button.secondary,.actions button.secondary{background:#fffaf2;color:#5a202c;border:1px solid #d9c3b1;box-shadow:none}
+.notice{background:#f4e6d3;color:#704b43;border:1px solid #e5d2b9;border-radius:12px;line-height:1.55}
+.pill{background:#f1e4d2;color:#704b43;border:1px solid #e8d5bf}
+.pill.green,.ok{background:#e0f4e6;color:#176b40;border-color:#c4e7cf}
+input,select,textarea{border-color:#dfcbb8;background:#fffdf8;color:#54252c;border-radius:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid #b8798060;border-color:#9b5b65}
+label{color:#704b43}
+@media(max-width:1050px){.sidebar{width:220px}.workspace main{padding:24px}.dashcols{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{width:100%;display:flex;overflow:auto;gap:5px;padding:10px;background:#641e2c}.navbtn{white-space:nowrap;width:auto;flex-shrink:0}.workspace main{padding:15px}.dashstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dashstat{padding:16px}.dashstat strong{font-size:24px}.dashintro{align-items:flex-start;gap:12px;flex-wrap:wrap}.dashintro h1{font-size:25px}.dashcols{grid-template-columns:1fr}.card{padding:16px;border-radius:14px}}
+</style></head><body><div id="logoCropModal" class="logo-crop-modal hidden"><div class="logo-crop-box"><h3>Crop your company logo</h3><p class="muted">Preview exactly how it will appear in your profile. Use zoom and position controls to fit it inside the square.</p><canvas id="logoCropCanvas" class="logo-crop-canvas" width="300" height="300"></canvas><div class="logo-crop-controls"><label>Zoom <input id="logoCropZoom" type="range" min="1" max="3" step=".01" value="1"></label><label>Horizontal position <input id="logoCropX" type="range" min="-1" max="1" step=".01" value="0"></label><label>Vertical position <input id="logoCropY" type="range" min="-1" max="1" step=".01" value="0"></label></div><div class="logo-crop-actions"><button id="logoCropCancel" class="secondary" type="button">Cancel</button><button id="logoCropApply" type="button">Use This Crop</button></div></div></div>
 <header><div><strong>CTW · Ceramic Trade Watch</strong><div class="muted" style="color:#aebbd0">Morbi Ceramic Exporter Portal · Exporter Login</div></div><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div id="userbar" class="hidden"><span id="who"></span> <button class="secondary" id="logout">Sign out</button></div><a id="adminExporterSwitch" class="hidden" href="/Ceramic-Pending-Payment/admin/" style="font-size:12px;font-weight:800;color:#713941;text-decoration:none;border:1px solid #cdb8a8;border-radius:8px;padding:9px 12px;background:#fffaf2">↔ Switch - Admin</a></div></header>
 <main>
 <div class="notice">CTW exporter portal. Exporter registrations require Admin approval. Submitted payment reports become visible to registered exporters immediately as UNVERIFIED submissions; they are not fraud findings. Submit only accurate, documented business facts, include buyer responses/disputes, and never post personal or confidential data without lawful authorization.</div>
