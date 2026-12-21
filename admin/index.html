@@ -15,6 +15,19 @@ h1,h2,h3,h4,.paneltitle,.sidebrand,.authbrand h2,.dashstat strong{font-family:In
 const SUPABASE_URL='https://zqxclkrgftxidfqzlxro.supabase.co';
 const SUPABASE_KEY='sb_publishable_rPT5cThWl9Xzl3NAy-IFhw_doMgJdPS';
 const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+async function openAdminDashboard(user){
+ const {data:isAdmin,error:roleError}=await sb.rpc('is_current_user_admin');
+ if(roleError||!isAdmin){await sb.auth.signOut();document.getElementById('adminLogin').style.display='';document.getElementById('adminPanel').style.display='none';throw new Error('Saved session is not authorized as Admin. Please sign in with an Admin account.')}
+ const {data:isSuper,error:superRoleError}=await sb.rpc('is_current_user_super_admin');
+ if(superRoleError)console.warn('Could not resolve Super Admin role:',superRoleError.message);
+ document.getElementById('signedInIdentity').textContent='Login ID: '+(user.email||user.id);
+ const adminNav=document.querySelector('[data-view=admins]');if(adminNav)adminNav.style.display=isSuper?'block':'none';
+ const superNav=document.getElementById('superAdminNav');if(superNav)superNav.style.display=isSuper?'block':'none';
+ document.getElementById('adminRoleBadge').textContent=isSuper?'Super Admin Access':'Admin Access';
+ document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';
+ await render();await renderCases();
+}
+window.addEventListener('DOMContentLoaded',async()=>{try{const {data:{session},error}=await sb.auth.getSession();if(error)throw error;if(session?.user){document.getElementById('loginNote').textContent='Restoring your secure Admin session…';await openAdminDashboard(session.user)}}catch(err){console.error('Admin session restore failed:',err);document.getElementById('loginNote').textContent=err.message||'Could not restore session. Please sign in again.'}});
 document.getElementById('adminLogin').addEventListener('submit',async e=>{
  e.preventDefault(); const btn=e.currentTarget.querySelector('button');btn.disabled=true;btn.textContent='Signing in…';
  const entered=document.getElementById('user').value.trim();
@@ -24,10 +37,7 @@ document.getElementById('adminLogin').addEventListener('submit',async e=>{
  try{
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error)throw error;
-  const {data:isAdmin,error:roleError}=await sb.rpc('is_current_user_admin');
-  if(roleError||!isAdmin){await sb.auth.signOut();throw new Error('This account is not authorized as Admin.');}
-  const {data:isSuper}=await sb.rpc('is_current_user_super_admin');document.getElementById("signedInIdentity").textContent="Login ID: "+(data.user.email||data.user.id);const adminNav=document.querySelector('[data-view=admins]');if(adminNav)adminNav.style.display=isSuper?'block':'none';const superNav=document.getElementById('superAdminNav');if(superNav)superNav.style.display=isSuper?'block':'none';document.getElementById('adminRoleBadge').textContent=isSuper?'Super Admin Access':'Admin Access';
-  document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';await render();await renderCases();
+  await openAdminDashboard(data.user);
  }catch(err){note.textContent=err.message||'Login failed. Check email/password.';note.style.color='#a43b45';}
  finally{btn.disabled=false;btn.textContent='Admin Sign In';}
 });
